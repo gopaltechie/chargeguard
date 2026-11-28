@@ -33,13 +33,20 @@
 html { color-scheme: dark; scroll-behavior: smooth; scroll-padding-top: 72px; }
 body {
   margin: 0;
-  background: var(--navy-deep) linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 55%, var(--navy-night) 100%);
+  background: var(--navy-deep);
   color: var(--ink);
   font-family: var(--font);
   font-size: 17px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
+/* The picture stays put behind everything while the page scrolls. */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1;
+  background: var(--navy-deep) url("background.jpg") 70% center / cover no-repeat;
+}
+/* A translucent navy layer between the picture and the content keeps the text readable. */
+main { background: linear-gradient(180deg, rgba(2, 32, 99, 0.42) 0%, rgba(1, 21, 74, 0.62) 45%, rgba(1, 15, 54, 0.78) 100%); }
 a { color: var(--cyan); }
 a:focus-visible, .btn:focus-visible, summary:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
 .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
