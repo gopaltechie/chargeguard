@@ -1,0 +1,442 @@
+/* Base and settings-window styles. Colours, spacing and sizes come from tokens.css only. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.4;
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* The reminder window is transparent so its cards float. */
+html.popup,
+html.popup body {
+  background: transparent;
+}
+
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-soft);
+  outline-offset: 2px;
+}
+
+code {
+  font-family: Consolas, "Cascadia Mono", monospace;
+  font-size: 13px;
+  user-select: text;
+  word-break: break-all;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* ---- window frame ---------------------------------------------------- */
+
+.shell {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--ground);
+}
+
+.shell__body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.titlebar {
+  flex: none;
+  height: 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 0 0 22px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Clicks pass through to the drag region behind the logo and the title. */
+.titlebar__brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  pointer-events: none;
+}
+
+.titlebar__name {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.1px;
+}
+
+.titlebar__sub {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.titlebar__buttons {
+  align-self: flex-start;
+  display: flex;
+}
+
+.titlebar__buttons button {
+  width: 46px;
+  height: var(--target-min);
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+}
+
+.titlebar__buttons button:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.titlebar__buttons .titlebar__close:hover {
+  background: #e81123;
+  color: #fff;
+}
+
+.nav {
+  flex: none;
+  width: 200px;
+  padding: 14px 10px;
+  background: var(--sidebar);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-right: 1px solid var(--border);
+}
+
+.nav__item {
+  min-height: var(--target-min);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  text-align: left;
+}
+
+.nav__item:hover {
+  background: var(--surface-2);
+}
+
+.nav__item[aria-current="page"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  padding: 16px 22px 14px;
+}
+
+h1 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+/* ---- cards and rows -------------------------------------------------- */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  margin-bottom: 10px;
+}
+
+.card--row {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.card h2 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.card__head {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
+.switch-row {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  align-items: center;
+  gap: 14px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--target-min);
+}
+
+.row__icon {
+  width: 28px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+
+.row__label {
+  flex: 1;
+}
+
+.card > .row:not(:first-child),
+.card__head + .row {
+  padding-left: 0;
+}
+
+/* ---- controls -------------------------------------------------------- */
+
+.toggle {
+  position: relative;
+  width: 48px;
+  height: 28px;
+  flex: none;
+  padding: 0;
+  border: 1px solid #5a6c8a;
+  border-radius: 14px;
+  background: #2a3850;
+  transition: background 0.12s;
+}
+
+.toggle[aria-checked="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.toggle__knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.12s;
+}
+
+.toggle[aria-checked="true"] .toggle__knob {
+  transform: translateX(20px);
+}
+
+.toggle:disabled {
+  opacity: 0.5;
+}
+
+.select {
+  position: relative;
+  display: inline-block;
+}
+
+.select select {
+  appearance: none;
+  min-width: 140px;
+  height: 40px;
+  padding: 0 38px 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.select select:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.select__chevron {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+  display: grid;
+}
+
+.btn {
+  min-height: var(--target-min);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.btn:hover {
+  filter: brightness(1.15);
+}
+
+.btn--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.statusbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.statusbar__text {
+  flex: 1;
+  font-weight: 600;
+}
+
+.statusbar--charging {
+  border-color: var(--ok);
+  box-shadow: 0 0 16px rgba(34, 197, 94, 0.18);
+}
+
+.statusbar--charging .statusbar__text {
+  color: var(--ok);
+}
+
+.statusbar--low {
+  border-color: var(--danger);
+}
+
+.statusbar--low .statusbar__text {
+  color: var(--danger-text);
+}
+
+.error {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--danger);
+  border-radius: 8px;
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--danger-text);
+}
+
+.about {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.list {
+  padding-left: 20px;
+  margin: 8px 0 12px;
+}
+
+.list li {
+  margin: 6px 0;
+}
+
+/* ---- battery picture (settings and cards) ---------------------------- */
+
+.battery {
+  flex: none;
+  color: #f1f5fb;
+}
+
+.battery__track {
+  fill: #2f3b4f;
+}
+
+.battery--ok .battery__fill {
+  fill: var(--ok);
+}
+
+.battery--danger .battery__fill {
+  fill: var(--danger);
+}
+
+.battery--accent .battery__fill {
+  fill: var(--info);
+}
+
+.battery__bolt {
+  fill: #fff;
+  stroke: #0d1626;
+  stroke-width: 1;
+  paint-order: stroke;
+}
+
+/* Slim dark scrollbar for the settings pages. */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 5px;
+  border: 2px solid var(--ground);
+}

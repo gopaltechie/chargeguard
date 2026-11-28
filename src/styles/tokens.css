@@ -1,0 +1,42 @@
+/* Design tokens: the dark Windows 11 look of the ChargeGuard mockup. Source of truth: CLAUDE.md. */
+:root {
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", "Inter", system-ui, sans-serif;
+
+  --ground: #0d1626;
+  --surface: #131f33;
+  --surface-2: #1a2840;
+  --sidebar: #0a1220;
+  --border: #263a58;
+  --ink: #eaf0fa;
+  --muted: #9fb0c9;
+
+  --accent: #1f6feb;
+  --accent-ink: #ffffff;
+  --accent-soft: #5cc8ff;
+  --accent-soft-ink: #06213a;
+
+  --ok: #22c55e;
+  --danger: #ef4444;
+  --danger-text: #ff8a8a;
+  --snooze: #7c3aed;
+  --info: #3b82f6;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 18px rgba(0, 0, 0, 0.28);
+  --shadow-pop: 0 2px 6px rgba(0, 0, 0, 0.4), 0 14px 34px rgba(0, 0, 0, 0.5);
+
+  --target-min: 44px;
+  --radius: 10px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+
+  /* Reminder cards. The window is sized from these in Rust (windows.rs); a test
+     there fails if they drift apart. Pixels only. */
+  --toast-w: 460px;
+  --toast-pad: 12px;
+  --toast-gap: 10px;
+  --toast-alert-h: 156px;
+  --toast-info-h: 104px;
+}
