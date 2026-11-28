@@ -30,7 +30,7 @@
   --font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Inter", sans-serif;
 }
 * { box-sizing: border-box; }
-html { color-scheme: dark; scroll-behavior: smooth; }
+html { color-scheme: dark; scroll-behavior: smooth; scroll-padding-top: 72px; }
 body {
   margin: 0;
   background: var(--navy-deep) linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 55%, var(--navy-night) 100%);
@@ -45,7 +45,7 @@ a:focus-visible, .btn:focus-visible, summary:focus-visible { outline: 2px solid 
 .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
 
 /* header */
-header { background: var(--navy-night); border-bottom: 1px solid var(--line); }
+header { position: sticky; top: 0; z-index: 20; background: var(--navy-night); border-bottom: 1px solid var(--line); box-shadow: 0 4px 18px rgba(0, 8, 40, 0.45); }
 .bar { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 16px; }
 .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 20px; color: var(--ink); text-decoration: none; }
 .brand img { width: 36px; height: 36px; }
